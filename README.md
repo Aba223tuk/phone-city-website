@@ -5,20 +5,19 @@ passport photo / money transfer shop at **2153 Bath Ave, Brooklyn, NY 11214**.
 
 ## Design
 
-- **"Neon storefront" vibe** — black background, neon-green glow for the tech/repair side,
-  white for the money-services counter, echoing the lit-up sign of a Brooklyn corner phone shop
-- **Mobile-first** — sticky bottom Call / Directions bar, right-side drawer nav, thumb-sized buttons,
-  `100svh` hero, safe-area padding
-- **Clean animations** — scroll-reveal with stagger, animated stat counters, service ticker marquee,
-  breathing neon title, pointer-tracking card glow, floating desktop phone mock; everything respects
-  `prefers-reduced-motion`
-- **Live touches** — "Open now / Opens 10 AM" pill computed in NY time, live clock on the phone mock
+- **Black / white / green**, typography-led and restrained — hairline dividers, a single accent
+  green, no decorative effects
+- **Mobile-first** — compact hero with call/directions and open-status up front, menu-style
+  service list, swipeable review cards (scroll-snap), sticky bottom Call / Directions bar,
+  drawer nav, safe-area padding
+- **Subtle motion only** — short fade-up on scroll, drawer/action-bar transitions; everything
+  respects `prefers-reduced-motion`
+- **Live touch** — "Open now / Closed now" status computed in NY time
 
 ## Sections
 
-Hero → services ticker → 6 service cards → stats strip → 3-step repair process + common fixes →
-money services panel (Western Union / MoneyGram / Ria / passport photos) → review quotes →
-visit (address, hours, contacts, embedded map) → footer.
+Hero → services list → 3-step repair process + common fixes → money services & passport photos →
+review quotes → visit (address, hours, contacts, embedded map) → footer.
 
 ## Files
 

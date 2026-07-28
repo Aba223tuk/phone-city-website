@@ -4,7 +4,7 @@
 
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ----- Header shadow on scroll ----- */
+  /* ----- Header border on scroll ----- */
   var header = document.querySelector(".site-header");
   function onScrollHeader() {
     header.classList.toggle("scrolled", window.scrollY > 8);
@@ -28,7 +28,7 @@
       document.body.style.overflow = "hidden";
     } else {
       backdrop.classList.remove("show");
-      setTimeout(function () { backdrop.hidden = true; }, 300);
+      setTimeout(function () { backdrop.hidden = true; }, 250);
       document.body.style.overflow = "";
     }
   }
@@ -54,79 +54,26 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  /* ----- Animated counters ----- */
-  var counters = document.querySelectorAll("[data-count]");
-  function animateCounter(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10);
-    var suffix = el.getAttribute("data-suffix") || "";
-    if (prefersReduced) { el.textContent = target + suffix; return; }
-    var start = null;
-    var dur = 1200;
-    function tick(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  if ("IntersectionObserver" in window) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          cio.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { cio.observe(el); });
-  } else {
-    counters.forEach(animateCounter);
-  }
-
-  /* ----- Card hover glow follows the pointer ----- */
-  document.querySelectorAll(".card").forEach(function (card) {
-    card.addEventListener("pointermove", function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      card.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  });
-
-  /* ----- Open/closed status (store hours: daily 10:00–20:00, NY time) ----- */
+  /* ----- Open/closed status (daily 10:00–20:00, NY time) ----- */
   var statusEl = document.querySelector("[data-open-status]");
-  var heroOpen = document.querySelector(".hero-open");
+  var statusWrap = document.querySelector(".hero-status");
   try {
     var nyNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
     var mins = nyNow.getHours() * 60 + nyNow.getMinutes();
-    var open = mins >= 600 && mins < 1200; // 10:00–20:00
+    var open = mins >= 600 && mins < 1200;
     if (statusEl) {
       statusEl.textContent = open
-        ? "Open now · until 8 PM today"
-        : "Opens 10 AM · every day 10 AM – 8 PM";
+        ? "Open now — until 8 PM today"
+        : "Closed now — opens 10 AM, every day";
     }
-    if (heroOpen && !open) heroOpen.classList.add("closed");
+    if (statusWrap && !open) statusWrap.classList.add("closed");
   } catch (e) { /* keep static fallback text */ }
-
-  /* ----- Phone mock clock (desktop hero) ----- */
-  var clock = document.querySelector("[data-clock]");
-  if (clock) {
-    function setClock() {
-      var d = new Date();
-      var h = d.getHours() % 12 || 12;
-      var m = String(d.getMinutes()).padStart(2, "0");
-      clock.textContent = h + ":" + m;
-    }
-    setClock();
-    setInterval(setClock, 30000);
-  }
 
   /* ----- Mobile action bar appears after the hero ----- */
   var actionBar = document.querySelector(".action-bar");
@@ -134,7 +81,7 @@
   if (actionBar && hero && "IntersectionObserver" in window) {
     var aio = new IntersectionObserver(function (entries) {
       actionBar.classList.toggle("show", !entries[0].isIntersecting);
-    }, { threshold: 0.25 });
+    }, { threshold: 0.2 });
     aio.observe(hero);
   } else if (actionBar) {
     actionBar.classList.add("show");

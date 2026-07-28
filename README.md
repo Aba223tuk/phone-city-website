@@ -5,8 +5,8 @@ passport photo / money transfer shop at **2153 Bath Ave, Brooklyn, NY 11214**.
 
 ## Design
 
-- **"Neon storefront" vibe** — dark navy background, electric-cyan glow for the tech/repair side,
-  warm amber for the money-services counter, echoing the lit-up sign of a Brooklyn corner phone shop
+- **"Neon storefront" vibe** — black background, neon-green glow for the tech/repair side,
+  white for the money-services counter, echoing the lit-up sign of a Brooklyn corner phone shop
 - **Mobile-first** — sticky bottom Call / Directions bar, right-side drawer nav, thumb-sized buttons,
   `100svh` hero, safe-area padding
 - **Clean animations** — scroll-reveal with stagger, animated stat counters, service ticker marquee,
